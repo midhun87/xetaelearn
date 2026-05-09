@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>Xeta E-Learn | Future-Ready Technology Learning Ecosystem</title>
+    <meta name="description" content="Xeta E-Learn by Xeta Tech Labs is an enterprise learning ecosystem designed to transform learners into industry-ready professionals. Register for our launch offer!">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Variables - Light Theme */
+        :root {
+            --bg-dark: #f8fafc;
+            --bg-surface: #ffffff;
+            --bg-surface-light: #f1f5f9;
+            --primary: #2563EB;
+            --primary-hover: #1D4ED8;
+            --primary-glow: rgba(37, 99, 235, 0.2);
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-color: rgba(15, 23, 42, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.9);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            line-height: 1.2;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #2563EB 0%, #0284C7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Layout & Utilities */
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            padding: 6rem 0;
+        }
+
+        .glass-panel {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.875rem 1.75rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            outline: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 14px 0 var(--primary-glow);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px 0 var(--primary-glow);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--bg-surface-light);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.35rem 0.85rem;
+            border-radius: 2rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            margin-bottom: 1.5rem;
+        }
+
+        .badge.warning {
+            background: rgba(245, 158, 11, 0.15);
+            color: #D97706;
+            border-color: rgba(245, 158, 11, 0.3);
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            padding: 1.5rem 0;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            padding: 1rem 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .brand-logo img {
+            height: 36px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-main);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            padding: 10rem 0 6rem;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: radial-gradient(circle at top right, #e0e7ff 0%, transparent 40%),
+                        radial-gradient(circle at bottom left, #dbeafe 0%, transparent 40%);
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            color: #0f172a;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 750px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Special Offer Box */
+        .offer-box {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.05) 0%, rgba(37, 99, 235, 0.15) 100%);
+            border: 2px solid rgba(37, 99, 235, 0.2);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin: 0 auto 3rem;
+            max-width: 800px;
+            text-align: left;
+            position: relative;
+            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.1);
+        }
+
+        .offer-box h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .offer-list {
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .offer-list li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .offer-list strong {
+            color: var(--primary);
+        }
+
+        /* Modals (Form & T&C) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            background: var(--bg-surface);
+            width: 90%;
+            max-width: 600px;
+            border-radius: 1rem;
+            padding: 2.5rem;
+            position: relative;
+            transform: translateY(20px);
+            transition: var(--transition);
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.25rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.5rem;
+            font-family: inherit;
+            font-size: 1rem;
+            background: #fff;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            text-align: left;
+        }
+
+        .checkbox-group input {
+            margin-top: 0.25rem;
+        }
+
+        .checkbox-group label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .checkbox-group a {
+            color: var(--primary);
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        /* Platform Features */
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .feature-card {
+            padding: 2.5rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border-color: rgba(37, 99, 235, 0.3);
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Audience Grid */
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .audience-card {
+            padding: 2rem;
+            background: var(--bg-surface-light);
+            border-radius: 1rem;
+            text-align: center;
+        }
+
+        .audience-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
+            color: var(--primary);
+        }
+
+        /* Learning Tracks Grid */
+        .tracks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .track-card {
+            padding: 2.5rem;
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            border-top: 4px solid transparent;
+            transition: var(--transition);
+        }
+
+        .track-card:hover {
+            border-top-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .track-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .track-tags span {
+            font-size: 0.75rem;
+            padding: 0.35rem 0.85rem;
+            background: var(--bg-surface-light);
+            border-radius: 2rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Journey/Methodology */
+        .journey-timeline {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-top: 3rem;
+        }
+
+        .journey-timeline::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #e2e8f0;
+            z-index: 1;
+        }
+
+        .journey-step {
+            position: relative;
+            z-index: 2;
+            width: 18%;
+            text-align: center;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #fff;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin: 0 auto 1.5rem;
+            transition: var(--transition);
+        }
+
+        .journey-step:hover .step-number {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 0 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .journey-step h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .journey-step p {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        /* Ecosystem & Partners */
+        .partners-section {
+            background: var(--bg-surface-light);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .partner-grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 5rem;
+            margin-top: 3rem;
+        }
+
+        .partner-item {
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .partner-item:hover {
+            transform: scale(1.05);
+        }
+
+        .partner-item p {
+            margin-top: 1rem;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        .footer {
+            background: #0f172a;
+            color: #f8fafc;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-desc {
+            color: #94a3b8;
+            margin-top: 1rem;
+            max-width: 400px;
+        }
+
+        .footer h4 {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            color: #fff;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: #38bdf8;
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero h1 { font-size: 3rem; }
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .audience-grid { grid-template-columns: 1fr; gap: 1rem; }
+            .journey-timeline { flex-direction: column; gap: 2rem; }
+            .journey-timeline::before {
+                top: 0; bottom: 0; left: 30px; width: 2px; height: auto;
+            }
+            .journey-step { width: 100%; display: flex; text-align: left; align-items: center; gap: 2rem; }
+            .step-number { margin: 0; flex-shrink: 0; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: #fff;
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                border-bottom: 1px solid var(--border-color);
+                box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                pointer-events: none;
+                transition: var(--transition);
+            }
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: all;
+            }
+            .mobile-toggle { display: block; }
+            
+            .hero { padding: 8rem 0 5rem; }
+            .hero h1 { font-size: 2.5rem; }
+            .offer-box { padding: 1.5rem; }
+            .features-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .partner-grid { flex-direction: column; gap: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="brand-logo">
+                <img src="https://res.cloudinary.com/dpz44zf0z/image/upload/v1760704788/XETA_SOLUTIONS_LOGO_bcsbwh.png" alt="Xeta Tech Solutions Logo">
+                <span style="color: var(--text-main);">Xeta <span style="color: var(--primary);">E-Learn</span></span>
+            </a>
+            
+            <button class="mobile-toggle" id="mobileToggle">
+                ☰
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#vision">Platform</a></li>
+                <li><a href="#tracks">Learning Tracks</a></li>
+                <li><a href="#process">Certification</a></li>
+                <li><a href="#partners">Ecosystem</a></li>
+                <li><button onclick="openModal('enrollModal')" class="btn btn-primary" style="padding: 0.5rem 1rem;">Enroll Now</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="hero">
+        <div class="container">
+            <div class="hero-content reveal active">
+                <div class="badge warning" style="margin-bottom: 2rem;">
+                    <span>🚀 Platform Launching Soon - Pre-Registration Open</span>
+                </div>
+                <h1>Empowering the Next Generation of <span class="text-gradient">Tech Professionals</span></h1>
+                <p>An enterprise-grade learning ecosystem focused on practical implementation, real-world projects, and outcome-driven certification. We don't just teach theory; we prepare you for the industry.</p>
+                
+                <div class="offer-box">
+                    <h3>🎉 Exclusive Launch & Upskill Offer</h3>
+                    <p style="margin-bottom: 1rem; color: var(--text-muted); font-size: 0.95rem;">
+                        Normally, our Instructor-Led courses cost <strong>₹1000/-</strong> and the final assessment/endorsement test costs an additional <strong>₹1000/-</strong> to receive your verified certification. <strong>But not today.</strong>
+                    </p>
+                    <ul class="offer-list">
+                        <li>✅ <strong>Step 1:</strong> Enroll before the <strong>20th of this month</strong> to join the Waitlist.</li>
+                        <li>✅ <strong>Step 2:</strong> Upon platform launch, receive an exclusive Test Invitation.</li>
+                        <li>✅ <strong>Step 3:</strong> Qualify the test and get the Course & Certification <strong>Absolutely FREE</strong>.</li>
+                        <li>✅ <strong>Step 4:</strong> Receive an Unpaid Internship offer immediately upon completion.</li>
+                        <li>🚀 <strong>Bonus:</strong> Perform well during your internship and transition to a <strong>Paid Internship (₹8,000 to ₹15,000 Stipend)</strong>.</li>
+                    </ul>
+                    <div style="text-align: center; margin-top: 1.5rem;">
+                        <button onclick="openModal('enrollModal')" class="btn btn-primary" style="font-size: 1.1rem; padding: 1rem 2.5rem; box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);">Claim Offer & Enroll Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Vision & Features (Who is this for?) -->
+    <section class="section" id="vision">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="badge">The Ecosystem Difference</div>
+                <h2>Bridging the Industry Gap</h2>
+                <p>Traditional education focuses on theory. We focus on what gets you hired: practical implementation, real-world problem solving, and verified testing.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card glass-panel reveal">
+                    <div class="feature-icon">💻</div>
+                    <h3>Implementation First</h3>
+                    <p>Move beyond passive video watching. Our ecosystem forces you to code, build, and deploy from day one. You will learn by doing.</p>
+                </div>
+                <div class="feature-card glass-panel reveal" style="transition-delay: 0.1s;">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Real-World Projects</h3>
+                    <p>Develop industry-grade applications that solve actual problems, building a portfolio that speaks for itself in interviews.</p>
+                </div>
+                <div class="feature-card glass-panel reveal" style="transition-delay: 0.2s;">
+                    <div class="feature-icon">🏅</div>
+                    <h3>Tested Certification</h3>
+                    <p>Certifications are issued ONLY after passing a rigorous proctored test. They are earned, proving your genuine capability.</p>
+                </div>
+            </div>
+
+            <div class="reveal" style="margin-top: 4rem;">
+                <h3 style="text-align: center; font-size: 1.8rem; margin-bottom: 1rem;">Who is Xeta E-Learn For?</h3>
+                <div class="audience-grid">
+                    <div class="audience-card">
+                        <h4>🎓 Students & Freshers</h4>
+                        <p class="text-muted" style="font-size: 0.9rem;">Bridge the gap between academic theory and industry expectations. Build a portfolio that gets you placed.</p>
+                    </div>
+                    <div class="audience-card">
+                        <h4>💼 Working Professionals</h4>
+                        <p class="text-muted" style="font-size: 0.9rem;">Upskill in modern tech domains to accelerate your career growth and transition to better roles.</p>
+                    </div>
+                    <div class="audience-card">
+                        <h4>🔄 Career Switchers</h4>
+                        <p class="text-muted" style="font-size: 0.9rem;">Gain structured guidance, practical projects, and a trusted certification to enter the tech industry.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learning Tracks -->
+    <section class="section bg-surface-light" id="tracks">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="badge">Comprehensive Curriculum</div>
+                <h2>Industry-Oriented Learning Tracks</h2>
+                <p>Select from our 8-week intensive tracks mapped directly to modern enterprise tech demands.</p>
+            </div>
+
+            <div class="tracks-grid">
+                <div class="track-card reveal">
+                    <h3 style="font-size: 1.4rem; color: var(--text-main); margin-bottom: 0.5rem;">Machine Learning</h3>
+                    <p class="text-muted" style="font-size: 0.95rem; line-height: 1.5;">Master predictive systems, data processing, and intelligent application development using modern Python libraries.</p>
+                    <div class="track-tags">
+                        <span>Python</span> <span>Data Processing</span> <span>Predictive Modeling</span> <span>Algorithms</span>
+                    </div>
+                </div>
+                
+                <div class="track-card reveal" style="transition-delay: 0.1s;">
+                    <h3 style="font-size: 1.4rem; color: var(--text-main); margin-bottom: 0.5rem;">Full-Stack Web Dev</h3>
+                    <p class="text-muted" style="font-size: 0.95rem; line-height: 1.5;">Build comprehensive, scalable web applications from frontend interfaces to backend databases.</p>
+                    <div class="track-tags">
+                        <span>React</span> <span>Node.js</span> <span>MongoDB</span> <span>JavaScript</span>
+                    </div>
+                </div>
+
+                <div class="track-card reveal" style="transition-delay: 0.2s;">
+                    <h3 style="font-size: 1.4rem; color: var(--text-main); margin-bottom: 0.5rem;">Artificial Intelligence</h3>
+                    <p class="text-muted" style="font-size: 0.95rem; line-height: 1.5;">Dive deep into AI-powered applications, natural language processing, and deep neural networks.</p>
+                    <div class="track-tags">
+                        <span>Neural Networks</span> <span>NLP</span> <span>Computer Vision</span> <span>Deep Learning</span>
+                    </div>
+                </div>
+
+                <div class="track-card reveal">
+                    <h3 style="font-size: 1.4rem; color: var(--text-main); margin-bottom: 0.5rem;">Cloud Computing</h3>
+                    <p class="text-muted" style="font-size: 0.95rem; line-height: 1.5;">Learn to design, deploy, and secure scalable enterprise infrastructure on the AWS ecosystem.</p>
+                    <div class="track-tags">
+                        <span>AWS</span> <span>EC2</span> <span>S3</span> <span>Lambda</span> <span>Security</span>
+                    </div>
+                </div>
+
+                <div class="track-card reveal" style="transition-delay: 0.1s;">
+                    <h3 style="font-size: 1.4rem; color: var(--text-main); margin-bottom: 0.5rem;">Data Analytics</h3>
+                    <p class="text-muted" style="font-size: 0.95rem; line-height: 1.5;">Transform raw data into business intelligence, master analytical decision making, and create dashboards.</p>
+                    <div class="track-tags">
+                        <span>SQL</span> <span>Tableau</span> <span>Power BI</span> <span>Excel</span>
+                    </div>
+                </div>
+                
+                <div class="track-card reveal" style="transition-delay: 0.2s; border: 2px dashed #cbd5e1; background: transparent; display: flex; align-items: center; justify-content: center;">
+                    <div style="text-align: center;">
+                        <h3 class="text-muted" style="font-size: 1.2rem;">More Tracks Coming Soon</h3>
+                        <p style="font-size: 0.85rem; color: #94a3b8; margin-top: 0.5rem;">DevOps • Cybersecurity • App Dev</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Process / Methodology -->
+    <section class="section" id="process">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="badge">Standard Process</div>
+                <h2>How Our Certification Works</h2>
+                <p>Understanding the value of your Xeta E-Learn credentials and the journey to get them.</p>
+            </div>
+
+            <div class="journey-timeline reveal">
+                <div class="journey-step">
+                    <div class="step-number">1</div>
+                    <h4>Instructor-Led Course</h4>
+                    <p>Complete the rigorous 8-week structured curriculum. (Standard Fee: ₹1000)</p>
+                </div>
+                <div class="journey-step">
+                    <div class="step-number">2</div>
+                    <h4>Build & Practice</h4>
+                    <p>Hands-on coding, real-world scenarios, and practical tasks.</p>
+                </div>
+                <div class="journey-step">
+                    <div class="step-number">3</div>
+                    <h4>Endorsement Test</h4>
+                    <p>Take the final assessment via Proctorix. (Standard Fee: ₹1000)</p>
+                </div>
+                <div class="journey-step">
+                    <div class="step-number">4</div>
+                    <h4>Verified Certificate</h4>
+                    <p>Qualify the test to receive your industry-recognized certification.</p>
+                </div>
+                <div class="journey-step">
+                    <div class="step-number">5</div>
+                    <h4>Career & Internship</h4>
+                    <p>Unlock internship opportunities and transition to paid stipends based on performance.</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 4rem;" class="reveal">
+                <p style="font-weight: 600; color: var(--primary); font-size: 1.1rem;">Want to skip the ₹2000 fees? Register by the 20th for the Launch Offer!</p>
+                <button onclick="openModal('enrollModal')" class="btn btn-outline" style="margin-top: 1rem;">Enroll for the Free Test Track</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners / Ecosystem -->
+    <section class="section partners-section" id="partners">
+        <div class="container">
+            <div class="section-header reveal" style="margin-bottom: 2rem;">
+                <div class="badge">The Ecosystem</div>
+                <h2>Backed by Industry Leaders</h2>
+                <p>A unified platform built in collaboration with top technology divisions.</p>
+            </div>
+
+            <div class="partner-grid reveal">
+                <!-- Tech Partner -->
+                <a href="https://xetasolutions.in" target="_blank" class="partner-item">
+                    <img src="https://res.cloudinary.com/djdwpjm7x/image/upload/v1771001520/Xeta_Header_wfw12w.png" alt="Xeta Tech Solutions" style="height: 45px; margin: 0 auto;">
+                    <p>Technology Partner</p>
+                </a>
+
+                <!-- Learning Partner -->
+                <a href="https://xetasolutions.in/xetatechlabs" target="_blank" class="partner-item">
+                    <img src="https://res.cloudinary.com/dzuxwvamy/image/upload/v1778310254/Screenshot_2026-05-09_123319_ajunjj.png" alt="Xeta Tech Labs" style="height: 55px; margin: 0 auto; object-fit: contain;">
+                    <p>Learning Partner</p>
+                </a>
+
+                <!-- Exam Partner -->
+                <a href="https://proctorix.in" target="_blank" class="partner-item">
+                    <img src="https://res.cloudinary.com/dzuxwvamy/image/upload/v1778314086/Proctorix_Enterprise_AI_Proctoring_icyipk.png" alt="Proctorix Engine" style="height: 45px; margin: 0 auto; object-fit: contain;">
+                    <p>Assessment Engine</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="#" class="brand-logo" style="margin-bottom: 1rem; display: inline-block;">
+                        <span style="color: #fff;">Xeta <span style="color: #38bdf8;">E-Learn</span></span>
+                    </a>
+                    <p class="footer-desc">A scalable technology learning ecosystem focused on transforming learners into industry-ready professionals through practical implementation.</p>
+                    
+                    <div style="margin-top: 2rem; display: flex; align-items: center; gap: 1rem;">
+                        <img src="https://res.cloudinary.com/dzuxwvamy/image/upload/v1778310254/Screenshot_2026-05-09_123319_ajunjj.png" alt="Xeta Tech Labs Logo" style="height: 40px; background: white; padding: 4px; border-radius: 4px;">
+                        <span style="font-size: 0.85rem; color: #cbd5e1;">An Initiative by<br><strong style="color: #fff;">Xeta Tech Labs</strong></span>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4>Platform</h4>
+                    <ul class="footer-links">
+                        <li><a href="#vision">About Platform</a></li>
+                        <li><a href="#tracks">Curriculum Tracks</a></li>
+                        <li><a href="#process">Certification Journey</a></li>
+                        <li><a onclick="openModal('tcModal')" style="cursor: pointer;">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4>Ecosystem</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://xetasolutions.in" target="_blank">Xeta Tech Solutions</a></li>
+                        <li><a href="https://xetasolutions.in/xetatechlabs" target="_blank">Xeta Tech Labs</a></li>
+                        <li><a href="https://proctorix.in" target="_blank">Proctorix Engine</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span id="year"></span> Xeta E-Learn. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODALS -->
+
+    <!-- Enrollment Form Modal -->
+    <div class="modal-overlay" id="enrollModal">
+        <div class="modal-content" id="formModalContainer">
+            <button class="modal-close" onclick="closeModal('enrollModal')">&times;</button>
+            <h2 style="margin-bottom: 0.5rem; font-size: 1.8rem;">Claim Launch Offer</h2>
+            <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 0.95rem;">Register before the 20th to get your free test invitation upon launch.</p>
+            
+            <form action="https://formspree.io/f/xaqawpoe" method="POST" id="enrollmentForm">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" class="form-control" required placeholder="John Doe">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" class="form-control" required placeholder="john@example.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="mobile">Mobile Number *</label>
+                    <input type="tel" id="mobile" name="mobile" class="form-control" required placeholder="+91 XXXXX XXXXX">
+                </div>
+                
+                <div class="form-group">
+                    <label for="organization">Organization / College Name *</label>
+                    <input type="text" id="organization" name="organization" class="form-control" required placeholder="XYZ Institute of Technology">
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label for="study">Current Study *</label>
+                        <select id="study" name="study_level" class="form-control" required>
+                            <option value="" disabled selected>Select Level</option>
+                            <option value="UG">Undergraduate (UG)</option>
+                            <option value="PG">Postgraduate (PG)</option>
+                            <option value="Diploma">Diploma</option>
+                            <option value="School">School Level</option>
+                            <option value="Working Professional">Working Professional</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="stream">Stream / Branch *</label>
+                        <input type="text" id="stream" name="stream" class="form-control" required placeholder="CSE, IT, ECE, etc.">
+                    </div>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="agree" name="agreed_to_terms" required>
+                    <label for="agree">I agree to the <a onclick="openModal('tcModal')">Terms & Conditions</a> of the Upskill Offer.</label>
+                </div>
+
+                <button type="submit" id="submitBtn" class="btn btn-primary" style="width: 100%; margin-top: 1.5rem; padding: 1rem; font-size: 1.1rem;">Submit Registration</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Terms & Conditions Modal -->
+    <div class="modal-overlay" id="tcModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('tcModal')">&times;</button>
+            <h2 style="margin-bottom: 1.5rem;">Terms & Conditions</h2>
+            <div style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.7;">
+                <p><strong>1. Offer Eligibility:</strong> To be eligible for the Launch & Upskill Offer, candidates must successfully register via this portal on or before the 20th of the current month.</p>
+                <br>
+                <p><strong>2. Test Invitation:</strong> Registered candidates will receive a test invitation link via their registered email address once the Xeta E-Learn platform officially launches.</p>
+                <br>
+                <p><strong>3. Free Course & Certification:</strong> The waiver of the standard course fee (₹1000) and the test endorsement fee (₹1000) is strictly contingent upon qualifying the aforementioned test. Candidates who do not qualify will not receive the offer.</p>
+                <br>
+                <p><strong>4. Internship Provisions:</strong> Successful qualification guarantees an initial Unpaid Internship offer. Conversion to a Paid Internship (stipend ranging from ₹8,000 to ₹15,000) is entirely dependent on the candidate's performance, dedication, and project delivery during the unpaid tenure, as evaluated by Xeta Tech Labs.</p>
+                <br>
+                <p><strong>5. Data Usage:</strong> By submitting your details, you consent to Xeta Tech Solutions and its subsidiaries using your information to communicate regarding platform updates, tests, and future opportunities.</p>
+            </div>
+            <button onclick="closeModal('tcModal')" class="btn btn-primary" style="margin-top: 2rem; width: 100%;">I Understand</button>
+        </div>
+    </div>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Set Copyright Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu on click
+        document.querySelectorAll('.nav-links a:not([onclick])').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Modal Logic
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            // Only restore scrolling if no other modals are active
+            if(document.querySelectorAll('.modal-overlay.active').length === 0) {
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Close modal when clicking outside content
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                event.target.classList.remove('active');
+                if(document.querySelectorAll('.modal-overlay.active').length === 0) {
+                    document.body.style.overflow = 'auto';
+                }
+            }
+        }
+
+        // AJAX Form Submission to Formspree
+        const form = document.getElementById('enrollmentForm');
+        form.addEventListener('submit', async function(event) {
+            event.preventDefault();
+            
+            const btn = document.getElementById('submitBtn');
+            const originalBtnText = btn.innerHTML;
+            btn.innerHTML = 'Submitting Request...';
+            btn.disabled = true;
+            btn.style.opacity = '0.7';
+
+            const data = new FormData(event.target);
+
+            try {
+                const response = await fetch(event.target.action, {
+                    method: form.method,
+                    body: data,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+                
+                if (response.ok) {
+                    // Replace form with Thank You message
+                    const formContainer = document.getElementById('formModalContainer');
+                    formContainer.innerHTML = `
+                        <button class="modal-close" onclick="closeModal('enrollModal')">&times;</button>
+                        <div style="text-align: center; padding: 2rem 0;">
+                            <div style="font-size: 4rem; margin-bottom: 1rem;">🎉</div>
+                            <h3 style="color: var(--primary); margin-bottom: 1rem; font-size: 1.8rem;">Registration Successful!</h3>
+                            <p style="color: var(--text-muted); font-size: 1.1rem; line-height: 1.6;">
+                                Thank you for claiming the Launch & Upskill Offer. <br><br>
+                                <strong style="color: var(--text-main); font-size: 1.2rem;">Please check your email by 20 May</strong><br>
+                                for your exclusive test invitation and further instructions.
+                            </p>
+                            <button type="button" onclick="closeModal('enrollModal')" class="btn btn-outline" style="margin-top: 2rem; width: 100%;">Close Window</button>
+                        </div>
+                    `;
+                    form.reset();
+                } else {
+                    alert("Oops! There was a problem submitting your form. Please try again.");
+                    btn.innerHTML = originalBtnText;
+                    btn.disabled = false;
+                    btn.style.opacity = '1';
+                }
+            } catch (error) {
+                alert("Oops! There was a network error submitting your form. Please check your connection and try again.");
+                btn.innerHTML = originalBtnText;
+                btn.disabled = false;
+                btn.style.opacity = '1';
+            }
+        });
+
+        // Intersection Observer for Scroll Animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); 
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach((elem) => {
+            observer.observe(elem);
+        });
+    </script>
+</body>
+</html>
